@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Garage App</title>
+</head>
+<body>
+
+<h2>Garage App</h2>
+
+<!-- ADD PRODUCT -->
+<input id="name" placeholder="Item name"><br><br>
+<input id="qty" placeholder="Quantity"><br><br>
+<input id="buy" placeholder="Buy Price"><br><br>
+<input id="sell" placeholder="Sell Price"><br><br>
+
+<button onclick="addData()">Add Product</button>
+
+<br><br>
+
+<!-- BILL -->
+<h3>Generate Bill</h3>
+
+<input id="billName" placeholder="Product name"><br><br>
+<input id="billQty" placeholder="Quantity"><br><br>
+
+<button onclick="generateBill()">Generate Bill</button>
+<div id="billOutput"></div>
+<script>
+
+async function addData() {
+  try {
+    const name = document.getElementById("name").value;
+    const quantity = Number(document.getElementById("qty").value);
+    const buy_price = Number(document.getElementById("buy").value);
+    const sell_price = Number(document.getElementById("sell").value);
+
+    const res = await fetch("http://127.0.0.1:5000/add", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name, quantity, buy_price, sell_price })
+    });
+
+    await res.json();
+    alert("Product Added ✔");
+
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+async function generateBill() {
+  try {
+    const name = document.getElementById("billName").value;
+    const quantity = Number(document.getElementById("billQty").value);
+
+    const res = await fetch("http://127.0.0.1:5000/bill", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name, quantity })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("billOutput").innerHTML = `
+      <h3>Bill</h3>
+      Product: ${data.product} <br>
+      Price: ${data.price} <br>
+      Quantity: ${quantity} <br>
+      Total: ${data.total}
+    `;
+
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+
+</script>
+
+</body>
+</html>

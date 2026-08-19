@@ -1,0 +1,23 @@
+async function generateBill() {
+  const name = document.getElementById("billName").value;
+  const quantity = document.getElementById("billQty").value;
+
+  const res = await fetch("http://localhost:5000/bill", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name,
+      quantity
+    })
+  });
+
+  const data = await res.json();
+
+  alert(
+    "PRODUCT: " + data.product +
+    "\nPRICE: " + data.price +
+    "\nTOTAL: " + data.total
+  );
+}
